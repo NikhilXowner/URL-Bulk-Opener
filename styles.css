@@ -2907,6 +2907,13 @@ body.aboutus-page .about-story {
     line-height: 1.6;
 }
 
+.faq details .faq-answer {
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    padding: 0;
+}
+
 /* Author Box */
 .author-box {
     display: flex;
