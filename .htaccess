@@ -1,6 +1,16 @@
 RewriteEngine On
 RewriteBase /
 
+# Redirect old root blog URLs and .html blog URLs to /blog/<slug> (external requests only)
+RewriteCond %{THE_REQUEST} \s/+(open-multiple-urls-at-once-seo-trick|bulk-url-opener-seo-audit-guide|small-vs-large-website-seo|why-consistency-beats-seo-tricks|benefits-of-digital-marketing|open-all-links-word-document)(?:\.html)?/?[\s?] [NC]
+RewriteRule ^ /blog/%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+blog/([^/\s?]+)\.html/?[\s?] [NC]
+RewriteRule ^ /blog/%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+blog/([^/\s?]+)/[\s?] [NC]
+RewriteRule ^ /blog/%1 [R=301,L]
+
 # Serve existing files and directories as-is
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
@@ -15,6 +25,9 @@ RewriteRule ^privacy/?$ privacy.html [L]
 RewriteRule ^how-to-use/?$ how-to-use.html [L]
 RewriteRule ^faq/?$ faq.html [L]
 
-# Clean URLs for blog posts and other .html pages
+# Serve /blog/<slug> from root <slug>.html
+RewriteRule ^blog/([^/]+)/?$ $1.html [L]
+
+# Clean URLs for other .html pages
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
